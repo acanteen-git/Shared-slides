@@ -11,4 +11,4 @@ Leadership analysis decks and readouts.
 - [Discounting End State — Renewals Story](https://acanteen-git.github.io/Shared-slides/discounting-end-state.html)
 - [OCC Cutover: Linked and Related Opportunities — EMEA](https://acanteen-git.github.io/Shared-slides/occ-atr-merge-linked-related-emea.html)
 - [OCC Cutover: Linked and Related Opportunities — EMEA (v2, data as of 28 Oct)](https://acanteen-git.github.io/Shared-slides/occ-atr-merge-linked-related-emea-v2.html)
-
+- [ATR Merge in Sales Main — Merging Reopens Nov 16](https://acanteen-git.github.io/Shared-slides/atr-merge-salesmain-comms.html)
