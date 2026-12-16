@@ -306,7 +306,7 @@ html, body {
 .f-reset { background:transparent; color:var(--cisco-blue); border:1px solid var(--cisco-blue); border-radius:4px; padding:5px 14px; font-family:inherit; font-size:0.85rem; cursor:pointer; }
 .f-reset:hover { background:var(--table-hdr-bg); }
 .f-count small { display:block; font-size:0.7rem; color:var(--muted); margin-top:2px; }
-.f-count { margin-left:auto; text-align:right; white-space:nowrap; font-size:0.8rem; color:var(--text-secondary); padding-bottom:6px; }
+.f-count { margin-left:auto; text-align:right; white-space:normal; min-width:0; max-width:330px; font-size:0.8rem; color:var(--text-secondary); padding-bottom:6px; }
 .mwrap { flex:1; display:flex; min-height:0; }
 .mwrap .mcols { flex:1; }
 .deals { flex:1; padding:6px 10px; margin-bottom:6px; overflow:hidden; }
@@ -334,7 +334,7 @@ html, body {
     <label>L2<select id="f-l2"></select></label>
     <label>L3<select id="f-l3"></select></label>
     <button type="button" id="f-reset" class="f-reset">Reset</button>
-    <span class="f-count"><span id="f-count"></span><small>excludes opps whose only BEs are TS-S / AS-S / AS-T or blank / none / unknown (37,472)</small></span>
+    <span class="f-count"><span id="f-count"></span><small>excl. opps with only TS-S / AS-S / AS-T / blank / unknown BEs (37,472)</small></span>
   </div>
   <div class="dash">
     <div class="kpis">
