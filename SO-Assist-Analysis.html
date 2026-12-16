@@ -318,6 +318,10 @@ html, body {
 .dt td, .dt th { padding:8px 10px; vertical-align:middle; }
 .dt td.num, .dt th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .dt td.rk { color:var(--muted); font-weight:700; }
+.dt th { position:relative; }
+.rz { position:absolute; right:-5px; top:0; bottom:0; width:11px; cursor:col-resize; z-index:2; touch-action:none; }
+.rz::after { content:''; position:absolute; left:5px; top:22%; bottom:22%; width:2px; border-radius:1px; background:rgba(255,255,255,.18); }
+.rz:hover::after, .rz.active::after { background:var(--cisco-blue); }
 .dt .cell { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dt .cell.nm { color:var(--text-primary); font-weight:700; }
 .dt .cell.sm { font-size:0.72rem; color:var(--muted); }
@@ -509,6 +513,29 @@ html, body {
   bind('f-l3', 'l3', true, []);
   q('f-reset').addEventListener('click', function(){ F = {be:'', l1:-1, l2:-1, l3:-1}; options(); render(); });
   options(); render();
+})();
+</script>
+<script>
+(function(){
+  var t = document.querySelector('table.dt'); if (!t) return;
+  var cols = [].slice.call(t.querySelectorAll('col')), ths = [].slice.call(t.querySelectorAll('th'));
+  var defaults = cols.map(function(c){ return c.style.width; });
+  function toPx(){ var w = ths.map(function(th){ return th.getBoundingClientRect().width; });
+    cols.forEach(function(c, i){ c.style.width = w[i] + 'px'; }); return w; }
+  ths.forEach(function(th, i){
+    if (i === ths.length - 1) return;
+    var h = document.createElement('span'); h.className = 'rz'; h.title = 'Drag to resize · double-click to reset';
+    th.appendChild(h);
+    h.addEventListener('pointerdown', function(e){
+      e.preventDefault(); h.setPointerCapture(e.pointerId);
+      var w = toPx(), x0 = e.clientX, a = w[i], b = w[i + 1], MIN = 48;
+      function move(ev){ var d = Math.max(MIN - a, Math.min(b - MIN, ev.clientX - x0));
+        cols[i].style.width = (a + d) + 'px'; cols[i + 1].style.width = (b - d) + 'px'; }
+      function up(){ h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); h.classList.remove('active'); }
+      h.classList.add('active'); h.addEventListener('pointermove', move); h.addEventListener('pointerup', up);
+    });
+    h.addEventListener('dblclick', function(){ cols.forEach(function(c, j){ c.style.width = defaults[j]; }); });
+  });
 })();
 </script>
 <script>
