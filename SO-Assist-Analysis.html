@@ -305,8 +305,6 @@ html, body {
 .filters select:focus-visible, .f-reset:focus-visible { outline:2px solid var(--cisco-blue); outline-offset:1px; }
 .f-reset { background:transparent; color:var(--cisco-blue); border:1px solid var(--cisco-blue); border-radius:4px; padding:5px 14px; font-family:inherit; font-size:0.85rem; cursor:pointer; }
 .f-reset:hover { background:var(--table-hdr-bg); }
-.f-count small { display:block; font-size:0.7rem; color:var(--muted); margin-top:2px; }
-.f-count { margin-left:auto; text-align:right; white-space:normal; min-width:0; max-width:330px; font-size:0.8rem; color:var(--text-secondary); padding-bottom:6px; }
 .mwrap { flex:1; display:flex; min-height:0; }
 .mwrap .mcols { flex:1; }
 .deals { flex:1; padding:6px 10px; margin-bottom:6px; overflow:hidden; }
@@ -334,7 +332,6 @@ html, body {
     <label>L2<select id="f-l2"></select></label>
     <label>L3<select id="f-l3"></select></label>
     <button type="button" id="f-reset" class="f-reset">Reset</button>
-    <span class="f-count"><span id="f-count"></span></span>
   </div>
   <div class="dash">
     <div class="kpis">
@@ -464,7 +461,6 @@ html, body {
     q('k-prior-sub').innerHTML = filtered ? flat : D.deltas.prior;
     q('k-man').textContent = fmt(t.mm);
     q('k-man-sub').innerHTML = (t.mt ? Math.round(t.mm / t.mt * 100) : 0) + '% of ' + fmt(t.mt) + ' manual opps · ' + (filtered ? flat : D.deltas.manual);
-    q('f-count').textContent = fmt(t.miss) + ' of ' + fmt(t.total) + ' opps missing SO #';
 
     var months = list(mo, D.months).filter(function(e){ return e[0] !== 'Unknown'; }).sort(function(a, b){ return a[0] < b[0] ? -1 : 1; });
     var th = list(l1, D.l1s).sort(function(a, b){
